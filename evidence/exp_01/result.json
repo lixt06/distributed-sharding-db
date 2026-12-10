@@ -1,0 +1,58 @@
+{
+  "exp_id": "exp_01",
+  "dataset_rows": 10000,
+  "hash_reshard_3_to_4": {
+    "theoretical_ratio": 0.75,
+    "moved_rows": 7555,
+    "migration_ratio": 0.7555,
+    "dist_before": {
+      "shard_0": 3261,
+      "shard_1": 3354,
+      "shard_2": 3385
+    },
+    "dist_after": {
+      "shard_0": 2470,
+      "shard_1": 2513,
+      "shard_2": 2542,
+      "shard_3": 2475
+    }
+  },
+  "consistent_hash_3_to_4": {
+    "vnodes_10": {
+      "virtual_nodes": 10,
+      "moved_rows": 2659,
+      "migration_ratio": 0.2659,
+      "skew_before": 1.1664,
+      "skew_after": 1.4056,
+      "dist_after": {
+        "shard_0": 1947,
+        "shard_1": 1880,
+        "shard_2": 3514,
+        "shard_3": 2659
+      }
+    },
+    "vnodes_150": {
+      "virtual_nodes": 150,
+      "moved_rows": 2494,
+      "migration_ratio": 0.2494,
+      "skew_before": 1.0482,
+      "skew_after": 1.0244,
+      "dist_after": {
+        "shard_0": 2561,
+        "shard_1": 2503,
+        "shard_2": 2442,
+        "shard_3": 2494
+      }
+    }
+  },
+  "online_scaling": {
+    "online_writes_during_migration": 500,
+    "read_hits": 500,
+    "moved_rows_scale_out": 2494,
+    "total_after_scale_out": 10500,
+    "moved_rows_scale_in_4_to_2": 5191,
+    "total_after_scale_in": 10500,
+    "all_new_preserved": true
+  },
+  "passed": true
+}

@@ -1,0 +1,44 @@
+{
+  "exp_id": "exp_02",
+  "dataset_rows": 20000,
+  "hot_ratio_injected": 0.8,
+  "before_mitigation": {
+    "distribution": {
+      "shard_0": 1004,
+      "shard_1": 1001,
+      "shard_2": 16929,
+      "shard_3": 1066
+    },
+    "max_shard_rows": 16929,
+    "skew_ratio": 3.3858,
+    "scan_latency_ms": {
+      "shard_0": 0.202,
+      "shard_1": 0.386,
+      "shard_2": 4.405,
+      "shard_3": 0.427
+    },
+    "max_tail_latency_ms": 4.405
+  },
+  "after_mitigation": {
+    "detected_hot_keys": [
+      1
+    ],
+    "distribution": {
+      "shard_0": 5000,
+      "shard_1": 4996,
+      "shard_2": 4943,
+      "shard_3": 5061
+    },
+    "max_shard_rows": 5061,
+    "skew_ratio": 1.0122,
+    "scan_latency_ms": {
+      "shard_0": 1.901,
+      "shard_1": 1.652,
+      "shard_2": 1.987,
+      "shard_3": 1.588
+    },
+    "max_tail_latency_ms": 1.987,
+    "peak_load_reduction_ratio": 0.701
+  },
+  "passed": true
+}

@@ -1,0 +1,2 @@
+# 本项目仅依赖 Python 3.9+ 标准库（sqlite3 / hashlib / bisect / threading / unittest / argparse 等），
+# 无任何第三方依赖包，在干净环境中无需 pip install，一条命令即可直接运行。

@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+*.pyo
+.vscode/
+.idea/
+.DS_Store
+# 注意：不要忽略 evidence/ 目录！报告可追溯验证需要保留全部实验证据。
