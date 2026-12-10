@@ -1,0 +1,14 @@
+python: 3.12.7 | packaged by Anaconda, Inc. | (main, Oct  4 2024, 13:17:27) [MSC v.1929 64 bit (AMD64)]
+platform: Windows-11-10.0.26300-SP0
+machine: AMD64
+processor: Intel64 Family 6 Model 154 Stepping 3, GenuineIntel
+logical_cpus: 16
+seed: 42
+git_commit: 710d973ea94230a8b1cb938db8bc8ab9c8e3ed2b
+model: single process, in-memory shards, simulated transferred rows; no persistence
+exp_id: exp_01
+started_at: 2026-12-11T02:34:16+08:00
+elapsed_ms: 6181.0
+command: python run.py --exp exp_01
+invocation: ['D:\\anaconda\\python.exe', 'run.py', '--demo']
+passed: True

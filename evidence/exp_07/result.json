@@ -1,0 +1,852 @@
+{
+  "exp_id": "exp_07",
+  "seed": 42,
+  "dataset": {
+    "users": 50,
+    "orders": 500,
+    "hot_ratio": 0.8
+  },
+  "criteria": "64/64 布局策略检查符合预期；5/5 空聚合匹配 SQL；同名列被拒绝",
+  "join_checks": [
+    {
+      "layout": "hash",
+      "keys": [
+        "user_id",
+        "user_id"
+      ],
+      "plan": "auto",
+      "chosen": "colocated",
+      "rows": 500,
+      "transferred_rows": 0,
+      "sqlite_match": true,
+      "passed": true
+    },
+    {
+      "layout": "hash",
+      "keys": [
+        "user_id",
+        "user_id"
+      ],
+      "plan": "broadcast",
+      "chosen": "broadcast",
+      "rows": 500,
+      "transferred_rows": 150,
+      "sqlite_match": true,
+      "passed": true
+    },
+    {
+      "layout": "hash",
+      "keys": [
+        "user_id",
+        "user_id"
+      ],
+      "plan": "repartition",
+      "chosen": "repartition",
+      "rows": 500,
+      "transferred_rows": 0,
+      "sqlite_match": true,
+      "passed": true
+    },
+    {
+      "layout": "hash",
+      "keys": [
+        "user_id",
+        "user_id"
+      ],
+      "plan": "colocated",
+      "chosen": "colocated",
+      "rows": 500,
+      "transferred_rows": 0,
+      "sqlite_match": true,
+      "passed": true
+    },
+    {
+      "layout": "hash",
+      "keys": [
+        "vip_level",
+        "user_id"
+      ],
+      "plan": "auto",
+      "chosen": "repartition",
+      "rows": 500,
+      "transferred_rows": 33,
+      "sqlite_match": true,
+      "passed": true
+    },
+    {
+      "layout": "hash",
+      "keys": [
+        "vip_level",
+        "user_id"
+      ],
+      "plan": "broadcast",
+      "chosen": "broadcast",
+      "rows": 500,
+      "transferred_rows": 150,
+      "sqlite_match": true,
+      "passed": true
+    },
+    {
+      "layout": "hash",
+      "keys": [
+        "vip_level",
+        "user_id"
+      ],
+      "plan": "repartition",
+      "chosen": "repartition",
+      "rows": 500,
+      "transferred_rows": 33,
+      "sqlite_match": true,
+      "passed": true
+    },
+    {
+      "layout": "hash",
+      "keys": [
+        "vip_level",
+        "user_id"
+      ],
+      "plan": "colocated",
+      "rejected": true,
+      "message": "表 users 与 orders 未按 user_id 共置分片，无法执行 colocated JOIN",
+      "passed": true
+    },
+    {
+      "layout": "hash",
+      "keys": [
+        "user_id",
+        "order_id"
+      ],
+      "plan": "auto",
+      "chosen": "broadcast",
+      "rows": 500,
+      "transferred_rows": 150,
+      "sqlite_match": true,
+      "passed": true
+    },
+    {
+      "layout": "hash",
+      "keys": [
+        "user_id",
+        "order_id"
+      ],
+      "plan": "broadcast",
+      "chosen": "broadcast",
+      "rows": 500,
+      "transferred_rows": 150,
+      "sqlite_match": true,
+      "passed": true
+    },
+    {
+      "layout": "hash",
+      "keys": [
+        "user_id",
+        "order_id"
+      ],
+      "plan": "repartition",
+      "chosen": "repartition",
+      "rows": 500,
+      "transferred_rows": 373,
+      "sqlite_match": true,
+      "passed": true
+    },
+    {
+      "layout": "hash",
+      "keys": [
+        "user_id",
+        "order_id"
+      ],
+      "plan": "colocated",
+      "rejected": true,
+      "message": "表 users 与 orders 未按 user_id 共置分片，无法执行 colocated JOIN",
+      "passed": true
+    },
+    {
+      "layout": "hash",
+      "keys": [
+        "vip_level",
+        "order_id"
+      ],
+      "plan": "auto",
+      "chosen": "broadcast",
+      "rows": 500,
+      "transferred_rows": 150,
+      "sqlite_match": true,
+      "passed": true
+    },
+    {
+      "layout": "hash",
+      "keys": [
+        "vip_level",
+        "order_id"
+      ],
+      "plan": "broadcast",
+      "chosen": "broadcast",
+      "rows": 500,
+      "transferred_rows": 150,
+      "sqlite_match": true,
+      "passed": true
+    },
+    {
+      "layout": "hash",
+      "keys": [
+        "vip_level",
+        "order_id"
+      ],
+      "plan": "repartition",
+      "chosen": "repartition",
+      "rows": 500,
+      "transferred_rows": 406,
+      "sqlite_match": true,
+      "passed": true
+    },
+    {
+      "layout": "hash",
+      "keys": [
+        "vip_level",
+        "order_id"
+      ],
+      "plan": "colocated",
+      "rejected": true,
+      "message": "表 users 与 orders 未按 user_id 共置分片，无法执行 colocated JOIN",
+      "passed": true
+    },
+    {
+      "layout": "range",
+      "keys": [
+        "user_id",
+        "user_id"
+      ],
+      "plan": "auto",
+      "chosen": "colocated",
+      "rows": 500,
+      "transferred_rows": 0,
+      "sqlite_match": true,
+      "passed": true
+    },
+    {
+      "layout": "range",
+      "keys": [
+        "user_id",
+        "user_id"
+      ],
+      "plan": "broadcast",
+      "chosen": "broadcast",
+      "rows": 500,
+      "transferred_rows": 150,
+      "sqlite_match": true,
+      "passed": true
+    },
+    {
+      "layout": "range",
+      "keys": [
+        "user_id",
+        "user_id"
+      ],
+      "plan": "repartition",
+      "chosen": "repartition",
+      "rows": 500,
+      "transferred_rows": 514,
+      "sqlite_match": true,
+      "passed": true
+    },
+    {
+      "layout": "range",
+      "keys": [
+        "user_id",
+        "user_id"
+      ],
+      "plan": "colocated",
+      "chosen": "colocated",
+      "rows": 500,
+      "transferred_rows": 0,
+      "sqlite_match": true,
+      "passed": true
+    },
+    {
+      "layout": "range",
+      "keys": [
+        "vip_level",
+        "user_id"
+      ],
+      "plan": "auto",
+      "chosen": "broadcast",
+      "rows": 500,
+      "transferred_rows": 150,
+      "sqlite_match": true,
+      "passed": true
+    },
+    {
+      "layout": "range",
+      "keys": [
+        "vip_level",
+        "user_id"
+      ],
+      "plan": "broadcast",
+      "chosen": "broadcast",
+      "rows": 500,
+      "transferred_rows": 150,
+      "sqlite_match": true,
+      "passed": true
+    },
+    {
+      "layout": "range",
+      "keys": [
+        "vip_level",
+        "user_id"
+      ],
+      "plan": "repartition",
+      "chosen": "repartition",
+      "rows": 500,
+      "transferred_rows": 514,
+      "sqlite_match": true,
+      "passed": true
+    },
+    {
+      "layout": "range",
+      "keys": [
+        "vip_level",
+        "user_id"
+      ],
+      "plan": "colocated",
+      "rejected": true,
+      "message": "表 users 与 orders 未按 user_id 共置分片，无法执行 colocated JOIN",
+      "passed": true
+    },
+    {
+      "layout": "range",
+      "keys": [
+        "user_id",
+        "order_id"
+      ],
+      "plan": "auto",
+      "chosen": "broadcast",
+      "rows": 500,
+      "transferred_rows": 150,
+      "sqlite_match": true,
+      "passed": true
+    },
+    {
+      "layout": "range",
+      "keys": [
+        "user_id",
+        "order_id"
+      ],
+      "plan": "broadcast",
+      "chosen": "broadcast",
+      "rows": 500,
+      "transferred_rows": 150,
+      "sqlite_match": true,
+      "passed": true
+    },
+    {
+      "layout": "range",
+      "keys": [
+        "user_id",
+        "order_id"
+      ],
+      "plan": "repartition",
+      "chosen": "repartition",
+      "rows": 500,
+      "transferred_rows": 507,
+      "sqlite_match": true,
+      "passed": true
+    },
+    {
+      "layout": "range",
+      "keys": [
+        "user_id",
+        "order_id"
+      ],
+      "plan": "colocated",
+      "rejected": true,
+      "message": "表 users 与 orders 未按 user_id 共置分片，无法执行 colocated JOIN",
+      "passed": true
+    },
+    {
+      "layout": "range",
+      "keys": [
+        "vip_level",
+        "order_id"
+      ],
+      "plan": "auto",
+      "chosen": "broadcast",
+      "rows": 500,
+      "transferred_rows": 150,
+      "sqlite_match": true,
+      "passed": true
+    },
+    {
+      "layout": "range",
+      "keys": [
+        "vip_level",
+        "order_id"
+      ],
+      "plan": "broadcast",
+      "chosen": "broadcast",
+      "rows": 500,
+      "transferred_rows": 150,
+      "sqlite_match": true,
+      "passed": true
+    },
+    {
+      "layout": "range",
+      "keys": [
+        "vip_level",
+        "order_id"
+      ],
+      "plan": "repartition",
+      "chosen": "repartition",
+      "rows": 500,
+      "transferred_rows": 507,
+      "sqlite_match": true,
+      "passed": true
+    },
+    {
+      "layout": "range",
+      "keys": [
+        "vip_level",
+        "order_id"
+      ],
+      "plan": "colocated",
+      "rejected": true,
+      "message": "表 users 与 orders 未按 user_id 共置分片，无法执行 colocated JOIN",
+      "passed": true
+    },
+    {
+      "layout": "consistent",
+      "keys": [
+        "user_id",
+        "user_id"
+      ],
+      "plan": "auto",
+      "chosen": "colocated",
+      "rows": 500,
+      "transferred_rows": 0,
+      "sqlite_match": true,
+      "passed": true
+    },
+    {
+      "layout": "consistent",
+      "keys": [
+        "user_id",
+        "user_id"
+      ],
+      "plan": "broadcast",
+      "chosen": "broadcast",
+      "rows": 500,
+      "transferred_rows": 150,
+      "sqlite_match": true,
+      "passed": true
+    },
+    {
+      "layout": "consistent",
+      "keys": [
+        "user_id",
+        "user_id"
+      ],
+      "plan": "repartition",
+      "chosen": "repartition",
+      "rows": 500,
+      "transferred_rows": 526,
+      "sqlite_match": true,
+      "passed": true
+    },
+    {
+      "layout": "consistent",
+      "keys": [
+        "user_id",
+        "user_id"
+      ],
+      "plan": "colocated",
+      "chosen": "colocated",
+      "rows": 500,
+      "transferred_rows": 0,
+      "sqlite_match": true,
+      "passed": true
+    },
+    {
+      "layout": "consistent",
+      "keys": [
+        "vip_level",
+        "user_id"
+      ],
+      "plan": "auto",
+      "chosen": "broadcast",
+      "rows": 500,
+      "transferred_rows": 150,
+      "sqlite_match": true,
+      "passed": true
+    },
+    {
+      "layout": "consistent",
+      "keys": [
+        "vip_level",
+        "user_id"
+      ],
+      "plan": "broadcast",
+      "chosen": "broadcast",
+      "rows": 500,
+      "transferred_rows": 150,
+      "sqlite_match": true,
+      "passed": true
+    },
+    {
+      "layout": "consistent",
+      "keys": [
+        "vip_level",
+        "user_id"
+      ],
+      "plan": "repartition",
+      "chosen": "repartition",
+      "rows": 500,
+      "transferred_rows": 522,
+      "sqlite_match": true,
+      "passed": true
+    },
+    {
+      "layout": "consistent",
+      "keys": [
+        "vip_level",
+        "user_id"
+      ],
+      "plan": "colocated",
+      "rejected": true,
+      "message": "表 users 与 orders 未按 user_id 共置分片，无法执行 colocated JOIN",
+      "passed": true
+    },
+    {
+      "layout": "consistent",
+      "keys": [
+        "user_id",
+        "order_id"
+      ],
+      "plan": "auto",
+      "chosen": "broadcast",
+      "rows": 500,
+      "transferred_rows": 150,
+      "sqlite_match": true,
+      "passed": true
+    },
+    {
+      "layout": "consistent",
+      "keys": [
+        "user_id",
+        "order_id"
+      ],
+      "plan": "broadcast",
+      "chosen": "broadcast",
+      "rows": 500,
+      "transferred_rows": 150,
+      "sqlite_match": true,
+      "passed": true
+    },
+    {
+      "layout": "consistent",
+      "keys": [
+        "user_id",
+        "order_id"
+      ],
+      "plan": "repartition",
+      "chosen": "repartition",
+      "rows": 500,
+      "transferred_rows": 431,
+      "sqlite_match": true,
+      "passed": true
+    },
+    {
+      "layout": "consistent",
+      "keys": [
+        "user_id",
+        "order_id"
+      ],
+      "plan": "colocated",
+      "rejected": true,
+      "message": "表 users 与 orders 未按 user_id 共置分片，无法执行 colocated JOIN",
+      "passed": true
+    },
+    {
+      "layout": "consistent",
+      "keys": [
+        "vip_level",
+        "order_id"
+      ],
+      "plan": "auto",
+      "chosen": "broadcast",
+      "rows": 500,
+      "transferred_rows": 150,
+      "sqlite_match": true,
+      "passed": true
+    },
+    {
+      "layout": "consistent",
+      "keys": [
+        "vip_level",
+        "order_id"
+      ],
+      "plan": "broadcast",
+      "chosen": "broadcast",
+      "rows": 500,
+      "transferred_rows": 150,
+      "sqlite_match": true,
+      "passed": true
+    },
+    {
+      "layout": "consistent",
+      "keys": [
+        "vip_level",
+        "order_id"
+      ],
+      "plan": "repartition",
+      "chosen": "repartition",
+      "rows": 500,
+      "transferred_rows": 427,
+      "sqlite_match": true,
+      "passed": true
+    },
+    {
+      "layout": "consistent",
+      "keys": [
+        "vip_level",
+        "order_id"
+      ],
+      "plan": "colocated",
+      "rejected": true,
+      "message": "表 users 与 orders 未按 user_id 共置分片，无法执行 colocated JOIN",
+      "passed": true
+    },
+    {
+      "layout": "salted",
+      "keys": [
+        "user_id",
+        "user_id"
+      ],
+      "plan": "auto",
+      "chosen": "broadcast",
+      "rows": 500,
+      "transferred_rows": 150,
+      "sqlite_match": true,
+      "passed": true
+    },
+    {
+      "layout": "salted",
+      "keys": [
+        "user_id",
+        "user_id"
+      ],
+      "plan": "broadcast",
+      "chosen": "broadcast",
+      "rows": 500,
+      "transferred_rows": 150,
+      "sqlite_match": true,
+      "passed": true
+    },
+    {
+      "layout": "salted",
+      "keys": [
+        "user_id",
+        "user_id"
+      ],
+      "plan": "repartition",
+      "chosen": "repartition",
+      "rows": 500,
+      "transferred_rows": 302,
+      "sqlite_match": true,
+      "passed": true
+    },
+    {
+      "layout": "salted",
+      "keys": [
+        "user_id",
+        "user_id"
+      ],
+      "plan": "colocated",
+      "rejected": true,
+      "message": "表 users 与 orders 未按 user_id 共置分片，无法执行 colocated JOIN",
+      "passed": true
+    },
+    {
+      "layout": "salted",
+      "keys": [
+        "vip_level",
+        "user_id"
+      ],
+      "plan": "auto",
+      "chosen": "broadcast",
+      "rows": 500,
+      "transferred_rows": 150,
+      "sqlite_match": true,
+      "passed": true
+    },
+    {
+      "layout": "salted",
+      "keys": [
+        "vip_level",
+        "user_id"
+      ],
+      "plan": "broadcast",
+      "chosen": "broadcast",
+      "rows": 500,
+      "transferred_rows": 150,
+      "sqlite_match": true,
+      "passed": true
+    },
+    {
+      "layout": "salted",
+      "keys": [
+        "vip_level",
+        "user_id"
+      ],
+      "plan": "repartition",
+      "chosen": "repartition",
+      "rows": 500,
+      "transferred_rows": 338,
+      "sqlite_match": true,
+      "passed": true
+    },
+    {
+      "layout": "salted",
+      "keys": [
+        "vip_level",
+        "user_id"
+      ],
+      "plan": "colocated",
+      "rejected": true,
+      "message": "表 users 与 orders 未按 user_id 共置分片，无法执行 colocated JOIN",
+      "passed": true
+    },
+    {
+      "layout": "salted",
+      "keys": [
+        "user_id",
+        "order_id"
+      ],
+      "plan": "auto",
+      "chosen": "broadcast",
+      "rows": 500,
+      "transferred_rows": 150,
+      "sqlite_match": true,
+      "passed": true
+    },
+    {
+      "layout": "salted",
+      "keys": [
+        "user_id",
+        "order_id"
+      ],
+      "plan": "broadcast",
+      "chosen": "broadcast",
+      "rows": 500,
+      "transferred_rows": 150,
+      "sqlite_match": true,
+      "passed": true
+    },
+    {
+      "layout": "salted",
+      "keys": [
+        "user_id",
+        "order_id"
+      ],
+      "plan": "repartition",
+      "chosen": "repartition",
+      "rows": 500,
+      "transferred_rows": 373,
+      "sqlite_match": true,
+      "passed": true
+    },
+    {
+      "layout": "salted",
+      "keys": [
+        "user_id",
+        "order_id"
+      ],
+      "plan": "colocated",
+      "rejected": true,
+      "message": "表 users 与 orders 未按 user_id 共置分片，无法执行 colocated JOIN",
+      "passed": true
+    },
+    {
+      "layout": "salted",
+      "keys": [
+        "vip_level",
+        "order_id"
+      ],
+      "plan": "auto",
+      "chosen": "broadcast",
+      "rows": 500,
+      "transferred_rows": 150,
+      "sqlite_match": true,
+      "passed": true
+    },
+    {
+      "layout": "salted",
+      "keys": [
+        "vip_level",
+        "order_id"
+      ],
+      "plan": "broadcast",
+      "chosen": "broadcast",
+      "rows": 500,
+      "transferred_rows": 150,
+      "sqlite_match": true,
+      "passed": true
+    },
+    {
+      "layout": "salted",
+      "keys": [
+        "vip_level",
+        "order_id"
+      ],
+      "plan": "repartition",
+      "chosen": "repartition",
+      "rows": 500,
+      "transferred_rows": 409,
+      "sqlite_match": true,
+      "passed": true
+    },
+    {
+      "layout": "salted",
+      "keys": [
+        "vip_level",
+        "order_id"
+      ],
+      "plan": "colocated",
+      "rejected": true,
+      "message": "表 users 与 orders 未按 user_id 共置分片，无法执行 colocated JOIN",
+      "passed": true
+    }
+  ],
+  "empty_aggregate_checks": [
+    {
+      "op": "COUNT",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "op": "SUM",
+      "expected": null,
+      "actual": null,
+      "passed": true
+    },
+    {
+      "op": "MIN",
+      "expected": null,
+      "actual": null,
+      "passed": true
+    },
+    {
+      "op": "MAX",
+      "expected": null,
+      "actual": null,
+      "passed": true
+    },
+    {
+      "op": "AVG",
+      "expected": null,
+      "actual": null,
+      "passed": true
+    }
+  ],
+  "conflict_rejected": true,
+  "passed": true
+}

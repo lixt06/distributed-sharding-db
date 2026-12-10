@@ -35,7 +35,14 @@ class CostOptimizer:
         return (
             cluster.get_shard_key(left_table) == join_key
             and cluster.get_shard_key(right_table) == join_key
+            and cluster.get_partitioner().supports_colocation()
         )
+
+    def can_reuse_hash_layout(self, cluster: ICluster, table: str, join_key: str) -> bool:
+        """只有与 Shuffle 目标完全相同的哈希布局才能免于搬运。"""
+        return (cluster.get_shard_key(table) == join_key
+                and cluster.get_partitioner().matches_hash_layout(
+                    [node.shard_id for node in cluster.get_nodes()]))
 
     def estimate_join_costs(
         self,
@@ -65,9 +72,9 @@ class CostOptimizer:
 
         # 3. 重分区 JOIN：仅对“当前未按 join_key 分片”的表做跨分片 Shuffle
         repart_cost = 0.0
-        if cluster.get_shard_key(left_table) != join_key:
+        if not self.can_reuse_hash_layout(cluster, left_table, join_key):
             repart_cost += ((n - 1) / n) * left_rows
-        if cluster.get_shard_key(right_table) != join_key:
+        if not self.can_reuse_hash_layout(cluster, right_table, join_key):
             repart_cost += ((n - 1) / n) * right_rows
         costs["repartition"] = int(round(repart_cost))
 

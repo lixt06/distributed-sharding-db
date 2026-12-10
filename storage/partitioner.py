@@ -38,6 +38,9 @@ class HashPartitioner(IPartitioner):
     def get_all_shard_ids(self) -> List[str]:
         return list(self._shard_ids)
 
+    def matches_hash_layout(self, shard_ids: List[str]) -> bool:
+        return self._shard_ids == shard_ids
+
 
 class RangePartitioner(IPartitioner):
     """
@@ -132,8 +135,8 @@ class SaltedHashPartitioner(IPartitioner):
     """
     [热点治理方案] 热点 key 加盐打散分片策略：
     - 对普通 key：按基础分片策略正常路由；
-    - 对已知热点 key（hot_keys）：自动拼接轮询盐值 (key#salt_0, key#salt_1, ...)，
-      将单个热点 key 的写入均匀打散到全部 N 个分片上，彻底消除单分片瓶颈。
+    - 对已知热点 key：以 (分片键, 主键) 的稳定哈希确定落点。
+      同一记录重复写入、读取、删除的目标一致，不依赖调用顺序。
     """
 
     def __init__(
@@ -143,18 +146,29 @@ class SaltedHashPartitioner(IPartitioner):
     ) -> None:
         self._base = base_partitioner
         self._hot_keys: Set[Any] = set(hot_keys or [])
-        self._counters: Dict[Any, int] = {}
 
     def mark_hot_key(self, key: Any) -> None:
         self._hot_keys.add(key)
 
     def get_shard_id(self, key: Any) -> str:
+        """仅有分片键时返回稳定基础落点，不推进任何计数器。"""
+        return self._base.get_shard_id(key)
+
+    def get_row_shard_id(self, key: Any, primary_key: Any) -> str:
         if key in self._hot_keys:
             shards = self._base.get_all_shard_ids()
-            cnt = self._counters.get(key, 0)
-            self._counters[key] = cnt + 1
-            return shards[cnt % len(shards)]
+            return shards[stable_hash((key, primary_key)) % len(shards)]
         return self._base.get_shard_id(key)
+
+    def get_candidate_shard_ids(self, key: Any, primary_key: Any) -> List[str]:
+        # 允许 mark_hot_key 后读取、更新和删除尚未重新分布的旧记录。
+        if key in self._hot_keys:
+            target = self.get_row_shard_id(key, primary_key)
+            return [target] + [sid for sid in self.get_all_shard_ids() if sid != target]
+        return [self.get_row_shard_id(key, primary_key)]
+
+    def supports_colocation(self) -> bool:
+        return False
 
     def get_all_shard_ids(self) -> List[str]:
         return self._base.get_all_shard_ids()

@@ -1,0 +1,36 @@
+{
+  "exp_id": "exp_06",
+  "seed": 42,
+  "criteria": "故障后300/300可读且恢复逐字段一致；三线程最终1150行，更新保留、删除不复活",
+  "write_failure": {
+    "injection": "target.put raises OSError",
+    "rejected": true,
+    "readable_after_failure": 300,
+    "expected_rows": 300,
+    "recovery_match": true,
+    "latest_value_preserved": true,
+    "passed": true
+  },
+  "concurrent_scaling": {
+    "threads": 3,
+    "rounds": 5,
+    "initial_rows": 1000,
+    "inserted": 200,
+    "updated": 100,
+    "deleted": 50,
+    "writes_verified": 350,
+    "reads_verified": 400,
+    "expected_rows": 1150,
+    "actual_rows": 1150,
+    "migration": {
+      "moved_rows": 633,
+      "online_writes_during_migration": 300,
+      "online_deletes_during_migration": 50
+    },
+    "expansion_match": true,
+    "shrink_match": true,
+    "deletes_stay_deleted": true,
+    "passed": true
+  },
+  "passed": true
+}

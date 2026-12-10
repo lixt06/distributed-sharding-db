@@ -1,0 +1,5 @@
+Exp-06: 目标分片 put 注入 OSError，恢复重试；三线程并发读写迁移及缩容
+  expected failure: OSError: injected target write failure
+  故障后逐行可读: 300/300；恢复后逐字段一致: True
+  并发线程: 3；写后校验: 350；存量读取: 400；最终行数: 1150/1150
+[判定结果] PASS

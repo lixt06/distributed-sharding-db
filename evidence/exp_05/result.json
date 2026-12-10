@@ -1,0 +1,185 @@
+{
+  "exp_id": "exp_05",
+  "seed": 42,
+  "dataset": {
+    "users": 100,
+    "orders": 500
+  },
+  "criteria": "14/14 故障操作被拒绝；12/12 恢复查询逐行匹配；COUNT=500",
+  "fault_checks": [
+    {
+      "fault": "missing_registration",
+      "operation": "auto",
+      "rejected": true,
+      "error": "ShardUnavailableError",
+      "message": "缺失分片: ['shard_2']"
+    },
+    {
+      "fault": "missing_registration",
+      "operation": "colocated",
+      "rejected": true,
+      "error": "ShardUnavailableError",
+      "message": "缺失分片: ['shard_2']"
+    },
+    {
+      "fault": "missing_registration",
+      "operation": "broadcast",
+      "rejected": true,
+      "error": "ShardUnavailableError",
+      "message": "缺失分片: ['shard_2']"
+    },
+    {
+      "fault": "missing_registration",
+      "operation": "repartition",
+      "rejected": true,
+      "error": "ShardUnavailableError",
+      "message": "缺失分片: ['shard_2']"
+    },
+    {
+      "fault": "missing_registration",
+      "operation": "COUNT",
+      "rejected": true,
+      "error": "ShardUnavailableError",
+      "message": "缺失分片: ['shard_2']"
+    },
+    {
+      "fault": "unavailable_node",
+      "operation": "auto",
+      "rejected": true,
+      "error": "ShardUnavailableError",
+      "message": "分片不可用: shard_2"
+    },
+    {
+      "fault": "unavailable_node",
+      "operation": "colocated",
+      "rejected": true,
+      "error": "ShardUnavailableError",
+      "message": "分片不可用: shard_2"
+    },
+    {
+      "fault": "unavailable_node",
+      "operation": "broadcast",
+      "rejected": true,
+      "error": "ShardUnavailableError",
+      "message": "分片不可用: shard_2"
+    },
+    {
+      "fault": "unavailable_node",
+      "operation": "repartition",
+      "rejected": true,
+      "error": "ShardUnavailableError",
+      "message": "分片不可用: shard_2"
+    },
+    {
+      "fault": "unavailable_node",
+      "operation": "COUNT",
+      "rejected": true,
+      "error": "ShardUnavailableError",
+      "message": "分片不可用: shard_2"
+    },
+    {
+      "fault": "scan_exception",
+      "operation": "auto",
+      "rejected": true,
+      "error": "ConnectionError",
+      "message": "injected scan failure"
+    },
+    {
+      "fault": "scan_exception",
+      "operation": "colocated",
+      "rejected": true,
+      "error": "ConnectionError",
+      "message": "injected scan failure"
+    },
+    {
+      "fault": "scan_exception",
+      "operation": "broadcast",
+      "rejected": true,
+      "error": "ConnectionError",
+      "message": "injected scan failure"
+    },
+    {
+      "fault": "scan_exception",
+      "operation": "repartition",
+      "rejected": true,
+      "error": "ConnectionError",
+      "message": "injected scan failure"
+    }
+  ],
+  "recovery_checks": [
+    {
+      "fault": "missing_registration",
+      "plan": "auto",
+      "sqlite_match": true,
+      "rows": 500
+    },
+    {
+      "fault": "missing_registration",
+      "plan": "colocated",
+      "sqlite_match": true,
+      "rows": 500
+    },
+    {
+      "fault": "missing_registration",
+      "plan": "broadcast",
+      "sqlite_match": true,
+      "rows": 500
+    },
+    {
+      "fault": "missing_registration",
+      "plan": "repartition",
+      "sqlite_match": true,
+      "rows": 500
+    },
+    {
+      "fault": "unavailable_node",
+      "plan": "auto",
+      "sqlite_match": true,
+      "rows": 500
+    },
+    {
+      "fault": "unavailable_node",
+      "plan": "colocated",
+      "sqlite_match": true,
+      "rows": 500
+    },
+    {
+      "fault": "unavailable_node",
+      "plan": "broadcast",
+      "sqlite_match": true,
+      "rows": 500
+    },
+    {
+      "fault": "unavailable_node",
+      "plan": "repartition",
+      "sqlite_match": true,
+      "rows": 500
+    },
+    {
+      "fault": "scan_exception",
+      "plan": "auto",
+      "sqlite_match": true,
+      "rows": 500
+    },
+    {
+      "fault": "scan_exception",
+      "plan": "colocated",
+      "sqlite_match": true,
+      "rows": 500
+    },
+    {
+      "fault": "scan_exception",
+      "plan": "broadcast",
+      "sqlite_match": true,
+      "rows": 500
+    },
+    {
+      "fault": "scan_exception",
+      "plan": "repartition",
+      "sqlite_match": true,
+      "rows": 500
+    }
+  ],
+  "count_after_recovery": 500,
+  "passed": true
+}

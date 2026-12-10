@@ -11,7 +11,7 @@
       "strategy": "colocated",
       "pushdown": true,
       "transferred_rows": 0,
-      "elapsed_ms": 9.321,
+      "elapsed_ms": 219.277,
       "result_rows": 1281,
       "sqlite_match": true
     },
@@ -20,7 +20,7 @@
       "strategy": "broadcast",
       "pushdown": true,
       "transferred_rows": 1077,
-      "elapsed_ms": 11.739,
+      "elapsed_ms": 156.02,
       "result_rows": 1281,
       "sqlite_match": true
     },
@@ -29,7 +29,7 @@
       "strategy": "broadcast",
       "pushdown": false,
       "transferred_rows": 4500,
-      "elapsed_ms": 17.137,
+      "elapsed_ms": 225.663,
       "result_rows": 1281,
       "sqlite_match": true
     },
@@ -38,7 +38,7 @@
       "strategy": "repartition",
       "pushdown": true,
       "transferred_rows": 4264,
-      "elapsed_ms": 21.194,
+      "elapsed_ms": 161.968,
       "result_rows": 1281,
       "sqlite_match": true
     },
@@ -46,8 +46,8 @@
       "plan": "repartition (pushdown=OFF)",
       "strategy": "repartition",
       "pushdown": false,
-      "transferred_rows": 12351,
-      "elapsed_ms": 31.249,
+      "transferred_rows": 12364,
+      "elapsed_ms": 262.856,
       "result_rows": 1281,
       "sqlite_match": true
     }
@@ -57,7 +57,7 @@
       "agg_op": "COUNT",
       "transferred_rows": 12,
       "saved_ratio": 0.9992,
-      "elapsed_ms": 7.289,
+      "elapsed_ms": 184.298,
       "result": {
         "PAID": 7905,
         "PENDING": 2326,
@@ -69,7 +69,7 @@
       "agg_op": "SUM",
       "transferred_rows": 12,
       "saved_ratio": 0.9992,
-      "elapsed_ms": 11.584,
+      "elapsed_ms": 173.637,
       "result": {
         "PAID": 9990884.42,
         "PENDING": 2903092.38,
@@ -81,7 +81,7 @@
       "agg_op": "MIN",
       "transferred_rows": 12,
       "saved_ratio": 0.9992,
-      "elapsed_ms": 10.954,
+      "elapsed_ms": 141.577,
       "result": {
         "PAID": 500.01,
         "PENDING": 500.26,
@@ -93,7 +93,7 @@
       "agg_op": "MAX",
       "transferred_rows": 12,
       "saved_ratio": 0.9992,
-      "elapsed_ms": 11.586,
+      "elapsed_ms": 93.242,
       "result": {
         "PAID": 1999.76,
         "PENDING": 1999.76,
@@ -105,7 +105,7 @@
       "agg_op": "AVG",
       "transferred_rows": 12,
       "saved_ratio": 0.9992,
-      "elapsed_ms": 11.125,
+      "elapsed_ms": 169.135,
       "result": {
         "PAID": 1263.869,
         "PENDING": 1248.1051,

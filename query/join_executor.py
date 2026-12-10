@@ -12,12 +12,20 @@ from typing import Dict, List, Optional, Tuple
 
 from common.interfaces import ICluster, IShardNode
 from common.models import Predicate, Row, TransferMetrics
+from common.query_guard import query_locked
 from query.optimizer import CostOptimizer
 from storage.partitioner import stable_hash
 
 
+def _merge_rows(left: Row, right: Row, join_key: str) -> Row:
+    conflicts = (left.keys() & right.keys()) - {join_key}
+    if conflicts:
+        raise ValueError(f"JOIN 存在同名非连接列 {sorted(conflicts)}，请先添加表名前缀")
+    return {**left, **right}
+
+
 def _local_hash_join(left_rows: List[Row], right_rows: List[Row], join_key: str) -> List[Row]:
-    """单分片本地 Hash Join（时间复杂度 O(|L| + |R|)）"""
+    """单分片本地 Hash Join，含结果输出的复杂度为 O(|L| + |R| + |结果|)。"""
     if not left_rows or not right_rows:
         return []
 
@@ -25,28 +33,28 @@ def _local_hash_join(left_rows: List[Row], right_rows: List[Row], join_key: str)
     if len(left_rows) <= len(right_rows):
         index: Dict[object, List[Row]] = {}
         for lrow in left_rows:
+            if lrow[join_key] is None:
+                continue
             index.setdefault(lrow[join_key], []).append(lrow)
         joined: List[Row] = []
         for rrow in right_rows:
             matches = index.get(rrow[join_key])
             if matches:
                 for lrow in matches:
-                    merged = dict(lrow)
-                    merged.update(rrow)
-                    joined.append(merged)
+                    joined.append(_merge_rows(lrow, rrow, join_key))
         return joined
     else:
         index = {}
         for rrow in right_rows:
+            if rrow[join_key] is None:
+                continue
             index.setdefault(rrow[join_key], []).append(rrow)
         joined = []
         for lrow in left_rows:
             matches = index.get(lrow[join_key])
             if matches:
                 for rrow in matches:
-                    merged = dict(lrow)
-                    merged.update(rrow)
-                    joined.append(merged)
+                    joined.append(_merge_rows(lrow, rrow, join_key))
         return joined
 
 
@@ -79,6 +87,7 @@ class JoinExecutor:
     def __init__(self, optimizer: Optional[CostOptimizer] = None) -> None:
         self.optimizer = optimizer or CostOptimizer()
 
+    @query_locked
     def execute_join(
         self,
         cluster: ICluster,
@@ -205,25 +214,23 @@ class JoinExecutor:
             predicate: Optional[Predicate],
             target_buckets: Dict[str, List[Row]],
         ) -> None:
-            already_sharded = cluster.get_shard_key(table) == join_key
+            already_sharded = self.optimizer.can_reuse_hash_layout(cluster, table, join_key)
             for node in nodes:
-                rows, raw_cnt = _scan_with_optional_pushdown(node, table, predicate, pushdown)
+                # 不下推时，所有输入行先参与路由计数，再在目标端过滤。
+                rows = node.scan(table, predicate=predicate if pushdown else None)
                 if already_sharded:
                     # 已经按 join_key 分片的表，如果直接复用相同分布可留在本地
-                    target_buckets[node.shard_id].extend(rows)
+                    target_buckets[node.shard_id].extend(
+                        r for r in rows if pushdown or predicate is None or predicate(r))
                     continue
 
                 remote_sent = 0
                 for r in rows:
                     dst_sid = shard_ids[stable_hash(r[join_key]) % n]
-                    target_buckets[dst_sid].append(r)
+                    if pushdown or predicate is None or predicate(r):
+                        target_buckets[dst_sid].append(r)
                     if dst_sid != node.shard_id:
                         remote_sent += 1
-
-                # 如果未开启谓词下推，则额外被传输出去的无效行也要计入网络成本
-                if not pushdown and raw_cnt > len(rows):
-                    extra_unfiltered = int(round((raw_cnt - len(rows)) * ((n - 1) / n)))
-                    remote_sent += extra_unfiltered
 
                 if remote_sent > 0:
                     metrics.record(node.shard_id, remote_sent)

@@ -9,11 +9,13 @@ from typing import Any, Dict, Optional, Tuple
 
 from common.interfaces import ICluster
 from common.models import Predicate, TransferMetrics
+from common.query_guard import query_locked
 
 
 class AggregateExecutor:
     """分布式两阶段部分聚合执行器"""
 
+    @query_locked
     def execute_aggregate(
         self,
         cluster: ICluster,
@@ -46,8 +48,10 @@ class AggregateExecutor:
         merged: Dict[Any, Any] = {}
         for part in partials:
             for gkey, val in part.items():
-                if gkey not in merged:
+                if gkey not in merged or merged[gkey] is None:
                     merged[gkey] = val
+                elif val is None:
+                    continue
                 elif op in ("COUNT", "SUM"):
                     merged[gkey] += val
                 elif op == "MIN":
@@ -63,9 +67,11 @@ class AggregateExecutor:
         # 对 AVG 和浮点 SUM 做最终计算与四舍五入，便于和 SQLite 对拍
         final_result: Dict[Any, Any] = {}
         for gkey, val in merged.items():
-            if op == "AVG":
+            if val is None:
+                final_result[gkey] = None
+            elif op == "AVG":
                 total_sum, total_cnt = val
-                final_result[gkey] = round(total_sum / total_cnt, 4) if total_cnt > 0 else 0.0
+                final_result[gkey] = round(total_sum / total_cnt, 4) if total_cnt > 0 else None
             elif op == "SUM" and isinstance(val, float):
                 final_result[gkey] = round(val, 4)
             else:

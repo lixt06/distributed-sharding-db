@@ -14,6 +14,7 @@ experiments/exp02_hotspot.py [成员 A 负责]
 """
 
 import time
+import math
 from collections import Counter
 from typing import Any, Dict, Set
 
@@ -31,15 +32,22 @@ def _detect_hot_keys(rows: list, key_col: str, threshold_ratio: float = 0.2) -> 
     return {k for k, cnt in counts.items() if cnt / total >= threshold_ratio}
 
 
-def _measure_max_shard_scan_ms(cluster: ShardedCluster, table: str, repeats: int = 20) -> Dict[str, float]:
-    """测量每个分片全表扫描的平均耗时（ms），用于观测单分片长尾延迟"""
-    latencies: Dict[str, float] = {}
+def _measure_shard_scans(cluster: ShardedCluster, table: str, repeats: int = 20) -> Dict[str, Any]:
+    """保存逐次耗时；分位数采用 nearest-rank，20 个样本的 p99 即最大样本。"""
+    samples = {}
+    summaries = {}
     for node in cluster.get_nodes():
-        t0 = time.perf_counter()
+        values = []
         for _ in range(repeats):
+            t0 = time.perf_counter()
             node.scan(table, predicate=lambda r: r["status"] == "PAID")
-        latencies[node.shard_id] = round(((time.perf_counter() - t0) / repeats) * 1000, 3)
-    return latencies
+            values.append((time.perf_counter() - t0) * 1000)
+        ordered = sorted(values)
+        samples[node.shard_id] = values
+        summaries[node.shard_id] = {"mean": sum(values) / repeats, "samples": repeats}
+        for label, fraction in [("p50", 0.5), ("p95", 0.95), ("p99", 0.99)]:
+            summaries[node.shard_id][label] = ordered[math.ceil(repeats * fraction) - 1]
+    return {"samples_ms": samples, "summary_ms": summaries, "percentile_method": "nearest-rank"}
 
 
 def run() -> Dict[str, Any]:
@@ -62,14 +70,16 @@ def run() -> Dict[str, Any]:
     dist_raw = c_raw.shard_distribution("orders")
     skew_raw = c_raw.skew_ratio("orders")
     max_rows_raw = max(dist_raw.values())
-    lat_raw = _measure_max_shard_scan_ms(c_raw, "orders")
+    scan_raw = _measure_shard_scans(c_raw, "orders")
+    lat_raw = {sid: round(s["mean"], 3) for sid, s in scan_raw["summary_ms"].items()}
     max_lat_raw = max(lat_raw.values())
 
     print("\n[阶段 1 - 破坏注入（治理前）]")
     print(f"  各分片行数分布: {dist_raw}")
     print(f"  最大单分片行数: {max_rows_raw} / {num_orders} ({max_rows_raw / num_orders:.1%})")
     print(f"  负载倾斜比 (max/avg): {skew_raw:.3f}")
-    print(f"  各分片扫描耗时 (ms):  {lat_raw} | 最慢长尾 = {max_lat_raw:.3f} ms")
+    print(f"  各分片扫描均值 (ms): {lat_raw} | 最慢分片均值 = {max_lat_raw:.3f} ms")
+    print(f"  各分片分位数 (ms): {scan_raw['summary_ms']}")
 
     # --- 阶段 2: 自动热点探测 + SaltedHashPartitioner 加盐治理 ---
     detected_hots = _detect_hot_keys(hot_orders, key_col="user_id", threshold_ratio=0.2)
@@ -82,7 +92,8 @@ def run() -> Dict[str, Any]:
     dist_fixed = c_fixed.shard_distribution("orders")
     skew_fixed = c_fixed.skew_ratio("orders")
     max_rows_fixed = max(dist_fixed.values())
-    lat_fixed = _measure_max_shard_scan_ms(c_fixed, "orders")
+    scan_fixed = _measure_shard_scans(c_fixed, "orders")
+    lat_fixed = {sid: round(s["mean"], 3) for sid, s in scan_fixed["summary_ms"].items()}
     max_lat_fixed = max(lat_fixed.values())
     reduction_ratio = round((max_rows_raw - max_rows_fixed) / max_rows_raw, 4)
 
@@ -91,7 +102,8 @@ def run() -> Dict[str, Any]:
     print(f"  各分片行数分布: {dist_fixed}")
     print(f"  最大单分片行数: {max_rows_fixed} / {num_orders} ({max_rows_fixed / num_orders:.1%})")
     print(f"  负载倾斜比 (max/avg): {skew_fixed:.3f}")
-    print(f"  各分片扫描耗时 (ms):  {lat_fixed} | 最慢长尾 = {max_lat_fixed:.3f} ms")
+    print(f"  各分片扫描均值 (ms): {lat_fixed} | 最慢分片均值 = {max_lat_fixed:.3f} ms")
+    print(f"  各分片分位数 (ms): {scan_fixed['summary_ms']}")
     print(f"  单分片峰值负载下降幅度: {reduction_ratio:.2%}")
 
     # --- 验收判定 ---
@@ -116,7 +128,8 @@ def run() -> Dict[str, Any]:
             "max_shard_rows": max_rows_raw,
             "skew_ratio": skew_raw,
             "scan_latency_ms": lat_raw,
-            "max_tail_latency_ms": max_lat_raw,
+            "max_shard_mean_latency_ms": max_lat_raw,
+            "scan_measurements": scan_raw,
         },
         "after_mitigation": {
             "detected_hot_keys": sorted(detected_hots),
@@ -124,7 +137,8 @@ def run() -> Dict[str, Any]:
             "max_shard_rows": max_rows_fixed,
             "skew_ratio": skew_fixed,
             "scan_latency_ms": lat_fixed,
-            "max_tail_latency_ms": max_lat_fixed,
+            "max_shard_mean_latency_ms": max_lat_fixed,
+            "scan_measurements": scan_fixed,
             "peak_load_reduction_ratio": reduction_ratio,
         },
         "passed": overall_pass,

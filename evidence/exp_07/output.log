@@ -1,0 +1,72 @@
+Exp-07: 四种布局 x 四种分片键组合 x 四种 JOIN 选择，SQLite 逐行对拍
+  hash user_id/user_id auto: 500 rows PASS
+  hash user_id/user_id broadcast: 500 rows PASS
+  hash user_id/user_id repartition: 500 rows PASS
+  hash user_id/user_id colocated: 500 rows PASS
+  hash vip_level/user_id auto: 500 rows PASS
+  hash vip_level/user_id broadcast: 500 rows PASS
+  hash vip_level/user_id repartition: 500 rows PASS
+  hash vip_level/user_id colocated: REJECTED PASS
+  hash user_id/order_id auto: 500 rows PASS
+  hash user_id/order_id broadcast: 500 rows PASS
+  hash user_id/order_id repartition: 500 rows PASS
+  hash user_id/order_id colocated: REJECTED PASS
+  hash vip_level/order_id auto: 500 rows PASS
+  hash vip_level/order_id broadcast: 500 rows PASS
+  hash vip_level/order_id repartition: 500 rows PASS
+  hash vip_level/order_id colocated: REJECTED PASS
+  range user_id/user_id auto: 500 rows PASS
+  range user_id/user_id broadcast: 500 rows PASS
+  range user_id/user_id repartition: 500 rows PASS
+  range user_id/user_id colocated: 500 rows PASS
+  range vip_level/user_id auto: 500 rows PASS
+  range vip_level/user_id broadcast: 500 rows PASS
+  range vip_level/user_id repartition: 500 rows PASS
+  range vip_level/user_id colocated: REJECTED PASS
+  range user_id/order_id auto: 500 rows PASS
+  range user_id/order_id broadcast: 500 rows PASS
+  range user_id/order_id repartition: 500 rows PASS
+  range user_id/order_id colocated: REJECTED PASS
+  range vip_level/order_id auto: 500 rows PASS
+  range vip_level/order_id broadcast: 500 rows PASS
+  range vip_level/order_id repartition: 500 rows PASS
+  range vip_level/order_id colocated: REJECTED PASS
+  consistent user_id/user_id auto: 500 rows PASS
+  consistent user_id/user_id broadcast: 500 rows PASS
+  consistent user_id/user_id repartition: 500 rows PASS
+  consistent user_id/user_id colocated: 500 rows PASS
+  consistent vip_level/user_id auto: 500 rows PASS
+  consistent vip_level/user_id broadcast: 500 rows PASS
+  consistent vip_level/user_id repartition: 500 rows PASS
+  consistent vip_level/user_id colocated: REJECTED PASS
+  consistent user_id/order_id auto: 500 rows PASS
+  consistent user_id/order_id broadcast: 500 rows PASS
+  consistent user_id/order_id repartition: 500 rows PASS
+  consistent user_id/order_id colocated: REJECTED PASS
+  consistent vip_level/order_id auto: 500 rows PASS
+  consistent vip_level/order_id broadcast: 500 rows PASS
+  consistent vip_level/order_id repartition: 500 rows PASS
+  consistent vip_level/order_id colocated: REJECTED PASS
+  salted user_id/user_id auto: 500 rows PASS
+  salted user_id/user_id broadcast: 500 rows PASS
+  salted user_id/user_id repartition: 500 rows PASS
+  salted user_id/user_id colocated: REJECTED PASS
+  salted vip_level/user_id auto: 500 rows PASS
+  salted vip_level/user_id broadcast: 500 rows PASS
+  salted vip_level/user_id repartition: 500 rows PASS
+  salted vip_level/user_id colocated: REJECTED PASS
+  salted user_id/order_id auto: 500 rows PASS
+  salted user_id/order_id broadcast: 500 rows PASS
+  salted user_id/order_id repartition: 500 rows PASS
+  salted user_id/order_id colocated: REJECTED PASS
+  salted vip_level/order_id auto: 500 rows PASS
+  salted vip_level/order_id broadcast: 500 rows PASS
+  salted vip_level/order_id repartition: 500 rows PASS
+  salted vip_level/order_id colocated: REJECTED PASS
+  empty COUNT: {None: 0} SQLite=0 PASS
+  empty SUM: {None: None} SQLite=None PASS
+  empty MIN: {None: None} SQLite=None PASS
+  empty MAX: {None: None} SQLite=None PASS
+  empty AVG: {None: None} SQLite=None PASS
+  同名列冲突被拒绝: True
+[判定结果] PASS

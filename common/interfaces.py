@@ -5,6 +5,7 @@ common/interfaces.py
 """
 
 from abc import ABC, abstractmethod
+from contextlib import nullcontext
 from typing import Any, Dict, List, Optional
 
 from common.models import Predicate, Row, TransferMetrics
@@ -72,6 +73,19 @@ class IPartitioner(ABC):
     def get_all_shard_ids(self) -> List[str]:
         """返回当前所有活跃分片 ID 列表"""
 
+    def get_row_shard_id(self, key: Any, primary_key: Any) -> str:
+        """按记录定位；普通策略只依赖分片键，热点策略还使用主键。"""
+        return self.get_shard_id(key)
+
+    def get_candidate_shard_ids(self, key: Any, primary_key: Any) -> List[str]:
+        return [self.get_row_shard_id(key, primary_key)]
+
+    def supports_colocation(self) -> bool:
+        return True
+
+    def matches_hash_layout(self, shard_ids: List[str]) -> bool:
+        return False
+
 
 class ICluster(ABC):
     """[成员 A 实现，成员 B 调用] 分布式分片集群总入口"""
@@ -99,3 +113,7 @@ class ICluster(ABC):
     @abstractmethod
     def total_rows(self, table: str) -> int:
         """返回某张表在全集群的总行数"""
+
+    def query_guard(self):
+        """实现可提供查询期间的路由锁；默认供无并发的接口实现使用。"""
+        return nullcontext()

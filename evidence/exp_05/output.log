@@ -1,0 +1,28 @@
+Exp-05: 分片缺失、不可用及扫描异常；期望拒绝部分结果，恢复后 SQL MATCH
+  missing_registration / auto: REJECTED
+  missing_registration / colocated: REJECTED
+  missing_registration / broadcast: REJECTED
+  missing_registration / repartition: REJECTED
+  missing_registration / COUNT: REJECTED
+  recovery missing_registration / auto: 完全一致（共 500 行）
+  recovery missing_registration / colocated: 完全一致（共 500 行）
+  recovery missing_registration / broadcast: 完全一致（共 500 行）
+  recovery missing_registration / repartition: 完全一致（共 500 行）
+  unavailable_node / auto: REJECTED
+  unavailable_node / colocated: REJECTED
+  unavailable_node / broadcast: REJECTED
+  unavailable_node / repartition: REJECTED
+  unavailable_node / COUNT: REJECTED
+  recovery unavailable_node / auto: 完全一致（共 500 行）
+  recovery unavailable_node / colocated: 完全一致（共 500 行）
+  recovery unavailable_node / broadcast: 完全一致（共 500 行）
+  recovery unavailable_node / repartition: 完全一致（共 500 行）
+  scan_exception / auto: REJECTED
+  scan_exception / colocated: REJECTED
+  scan_exception / broadcast: REJECTED
+  scan_exception / repartition: REJECTED
+  recovery scan_exception / auto: 完全一致（共 500 行）
+  recovery scan_exception / colocated: 完全一致（共 500 行）
+  recovery scan_exception / broadcast: 完全一致（共 500 行）
+  recovery scan_exception / repartition: 完全一致（共 500 行）
+[判定结果] PASS
