@@ -30,17 +30,19 @@ python -m unittest discover -s tests -v
 
 | 成员 | 姓名 | 学号 | 负责模块 | 可独立复现的实验编号 |
 | :--- | :--- | :--- | :--- | :--- |
-| **成员 A** | **李旭婷** | 【请填学号】 | `storage/`（单分片存储引擎、哈希/范围分片、集群路由、**扩展一：一致性哈希与虚拟节点**、**扩展二：在线扩缩容**）、`tests/test_storage.py` | `exp_01`（再分片迁移与在线扩缩容）、`exp_02`（热点倾斜破坏与治理） |
-| **成员 B** | **费扬** | 【请填学号】 | `query/`（本地化/广播/重分区三种跨分片 JOIN、谓词下推、五种两阶段部分聚合、传输行数代价模型、SQLite 对拍验证器）、`run.py`、`tests/test_query.py` | `exp_03`（策略翻转临界点）、`exp_04`（性能对比与 SQLite 全量对拍） |
-| **共同维护** | 李旭婷、费扬 | — | `common/`（接口协议与数据生成器）、`experiments/runner.py`、书面报告与 `AI_USAGE.md` | — |
+| **成员 A** | **李旭婷** | 【请填学号】 | `storage/`（单分片存储引擎、哈希/范围分片、集群路由、**扩展一：一致性哈希与虚拟节点**、**扩展二：在线扩缩容**、稳定热点路由与故障恢复）、`experiments/concurrent_scaling.py`、`tests/test_storage.py`、`tests/test_regressions.py` 中的路由/故障/迁移回归 | `exp_01`（再分片迁移与在线扩缩容）、`exp_02`（热点倾斜破坏与治理）、`exp_06`（迁移写入故障、恢复重试与三线程扩缩容） |
+| **成员 B** | **费扬** | 【请填学号】 | `query/`（本地化/广播/重分区三种跨分片 JOIN、谓词下推、五种两阶段部分聚合、传输行数代价模型、SQLite 对拍验证器、SQL 边界处理与精确传输计数）、`run.py`、`tests/test_query.py`、`tests/test_regressions.py` 中的 JOIN/聚合/传输计数回归 | `exp_03`（策略翻转临界点）、`exp_04`（性能对比与 SQLite 全量对拍）、`exp_07`（四种分片布局的 JOIN 矩阵与 SQL 边界对拍） |
+| **共同维护** | 李旭婷、费扬 | — | `common/`（接口协议、数据生成器、故障类型与查询锁）、`experiments/runner.py`（成功/失败归档与环境元信息）、`tests/test_experiment_runner.py`、`README.md`、书面报告与 `AI_USAGE.md` | `exp_05`（分片缺失/不可用/扫描异常注入与恢复对拍） |
+
+`tests/test_regressions.py` 按测试类划分：成员 A 负责 `TestRoutingAndFaultRegressions`，成员 B 负责 `TestQueryRegressions`；实验归档测试由两人共同维护。新增实验沿用原有存储侧与查询侧的模块分工。
 
 ## 三、 项目目录说明
 
-- `common/`：数据行模型、网络传输行数计数器 `TransferMetrics`、A/B 对接接口协议与确定性数据生成器（`seed=42`）
+- `common/`：数据行模型、网络传输行数计数器 `TransferMetrics`、A/B 对接接口协议、确定性数据生成器（`seed=42`）、故障类型与查询锁
 - `storage/`：分片存储引擎、分片策略与在线扩缩容（成员 A：李旭婷）
 - `query/`：跨分片 JOIN、部分聚合、代价优化器与内存 SQLite 对拍验证（成员 B：费扬）
 - `experiments/`：7 个自动化实验及多线程迁移场景、证据归档工具
-- `tests/`：存储、查询、路由、故障恢复及实验归档回归测试
+- `tests/`：共 29 项测试，涵盖存储、查询、路由、故障恢复、多线程扩缩容及实验归档；分工见上表及测试类说明
 - `evidence/`：每项实验保存 `command.txt`、`timestamp.txt`、`output.log`、`result.json`、`meta.txt`、`meta.json`
 
 ## 四、方向二验收与实验判据
