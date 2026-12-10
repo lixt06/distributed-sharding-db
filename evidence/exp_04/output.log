@@ -1,0 +1,28 @@
+================================================================================
+Exp-04: 跨分片查询策略性能对比表 + 谓词下推对比 + SQLite 全量对拍
+================================================================================
+数据集: users=1500 行, orders=15000 行, 分片数 N=4
+测试 SQL: SELECT u.user_id, u.region, o.order_id, o.amount FROM users u JOIN orders o
+          ON u.user_id = o.user_id WHERE u.region='east' AND o.status='PAID' AND o.amount>1000
+
+执行策略                         |      传输行数 |    耗时(ms) |     结果行数 |   SQLite对拍
+--------------------------------------------------------------------------------
+colocated (pushdown=ON)      |         0 |     9.321 |     1281 |      MATCH
+broadcast (pushdown=ON)      |      1077 |    11.739 |     1281 |      MATCH
+broadcast (pushdown=OFF)     |      4500 |    17.137 |     1281 |      MATCH
+repartition (pushdown=ON)    |      4264 |    21.194 |     1281 |      MATCH
+repartition (pushdown=OFF)   |     12351 |    31.249 |     1281 |      MATCH
+
+[两阶段部分聚合对比（orders WHERE amount > 500 GROUP BY status）]
+聚合算子       |      传输行数 |        对比全表压缩率 |    耗时(ms) |   SQLite对拍
+--------------------------------------------------------------------------------
+COUNT      |        12 |        99.92% |     7.289 |      MATCH
+SUM        |        12 |        99.92% |    11.584 |      MATCH
+MIN        |        12 |        99.92% |    10.954 |      MATCH
+MAX        |        12 |        99.92% |    11.586 |      MATCH
+AVG        |        12 |        99.92% |    11.125 |      MATCH
+
+[判定结果] PASS
+  - 全部 5 种 JOIN 方案与 SQLite 对拍一致:    True
+  - 全部 5 种部分聚合与 SQLite 对拍一致:      True
+  - 谓词下推显著减少跨分片传输行数:           True

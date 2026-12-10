@@ -1,0 +1,76 @@
+{
+  "exp_id": "exp_03",
+  "num_shards": 4,
+  "big_table_rows": 9000,
+  "theoretical_threshold": 3000.0,
+  "actual_flip_interval": [
+    3000,
+    3500
+  ],
+  "curve": [
+    {
+      "small_table_rows": 500,
+      "est_broadcast": 1500,
+      "actual_broadcast": 1500,
+      "est_repartition": 7125,
+      "actual_repartition": 7186,
+      "optimizer_choice": "broadcast",
+      "actual_winner": "broadcast"
+    },
+    {
+      "small_table_rows": 1500,
+      "est_broadcast": 4500,
+      "actual_broadcast": 4500,
+      "est_repartition": 7875,
+      "actual_repartition": 7885,
+      "optimizer_choice": "broadcast",
+      "actual_winner": "broadcast"
+    },
+    {
+      "small_table_rows": 2500,
+      "est_broadcast": 7500,
+      "actual_broadcast": 7500,
+      "est_repartition": 8625,
+      "actual_repartition": 8581,
+      "optimizer_choice": "broadcast",
+      "actual_winner": "broadcast"
+    },
+    {
+      "small_table_rows": 3000,
+      "est_broadcast": 9000,
+      "actual_broadcast": 9000,
+      "est_repartition": 9000,
+      "actual_repartition": 9003,
+      "optimizer_choice": "broadcast",
+      "actual_winner": "broadcast"
+    },
+    {
+      "small_table_rows": 3500,
+      "est_broadcast": 10500,
+      "actual_broadcast": 10500,
+      "est_repartition": 9375,
+      "actual_repartition": 9360,
+      "optimizer_choice": "repartition",
+      "actual_winner": "repartition"
+    },
+    {
+      "small_table_rows": 4500,
+      "est_broadcast": 13500,
+      "actual_broadcast": 13500,
+      "est_repartition": 10125,
+      "actual_repartition": 10090,
+      "optimizer_choice": "repartition",
+      "actual_winner": "repartition"
+    },
+    {
+      "small_table_rows": 6000,
+      "est_broadcast": 18000,
+      "actual_broadcast": 18000,
+      "est_repartition": 11250,
+      "actual_repartition": 11275,
+      "optimizer_choice": "repartition",
+      "actual_winner": "repartition"
+    }
+  ],
+  "passed": true
+}

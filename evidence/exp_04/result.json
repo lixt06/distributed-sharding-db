@@ -1,0 +1,118 @@
+{
+  "exp_id": "exp_04",
+  "dataset": {
+    "users": 1500,
+    "orders": 15000,
+    "shards": 4
+  },
+  "join_benchmark": [
+    {
+      "plan": "colocated (pushdown=ON)",
+      "strategy": "colocated",
+      "pushdown": true,
+      "transferred_rows": 0,
+      "elapsed_ms": 9.321,
+      "result_rows": 1281,
+      "sqlite_match": true
+    },
+    {
+      "plan": "broadcast (pushdown=ON)",
+      "strategy": "broadcast",
+      "pushdown": true,
+      "transferred_rows": 1077,
+      "elapsed_ms": 11.739,
+      "result_rows": 1281,
+      "sqlite_match": true
+    },
+    {
+      "plan": "broadcast (pushdown=OFF)",
+      "strategy": "broadcast",
+      "pushdown": false,
+      "transferred_rows": 4500,
+      "elapsed_ms": 17.137,
+      "result_rows": 1281,
+      "sqlite_match": true
+    },
+    {
+      "plan": "repartition (pushdown=ON)",
+      "strategy": "repartition",
+      "pushdown": true,
+      "transferred_rows": 4264,
+      "elapsed_ms": 21.194,
+      "result_rows": 1281,
+      "sqlite_match": true
+    },
+    {
+      "plan": "repartition (pushdown=OFF)",
+      "strategy": "repartition",
+      "pushdown": false,
+      "transferred_rows": 12351,
+      "elapsed_ms": 31.249,
+      "result_rows": 1281,
+      "sqlite_match": true
+    }
+  ],
+  "aggregation_benchmark": [
+    {
+      "agg_op": "COUNT",
+      "transferred_rows": 12,
+      "saved_ratio": 0.9992,
+      "elapsed_ms": 7.289,
+      "result": {
+        "PAID": 7905,
+        "PENDING": 2326,
+        "CANCELLED": 1120
+      },
+      "sqlite_match": true
+    },
+    {
+      "agg_op": "SUM",
+      "transferred_rows": 12,
+      "saved_ratio": 0.9992,
+      "elapsed_ms": 11.584,
+      "result": {
+        "PAID": 9990884.42,
+        "PENDING": 2903092.38,
+        "CANCELLED": 1403577.72
+      },
+      "sqlite_match": true
+    },
+    {
+      "agg_op": "MIN",
+      "transferred_rows": 12,
+      "saved_ratio": 0.9992,
+      "elapsed_ms": 10.954,
+      "result": {
+        "PAID": 500.01,
+        "PENDING": 500.26,
+        "CANCELLED": 500.02
+      },
+      "sqlite_match": true
+    },
+    {
+      "agg_op": "MAX",
+      "transferred_rows": 12,
+      "saved_ratio": 0.9992,
+      "elapsed_ms": 11.586,
+      "result": {
+        "PAID": 1999.76,
+        "PENDING": 1999.76,
+        "CANCELLED": 1997.87
+      },
+      "sqlite_match": true
+    },
+    {
+      "agg_op": "AVG",
+      "transferred_rows": 12,
+      "saved_ratio": 0.9992,
+      "elapsed_ms": 11.125,
+      "result": {
+        "PAID": 1263.869,
+        "PENDING": 1248.1051,
+        "CANCELLED": 1253.1944
+      },
+      "sqlite_match": true
+    }
+  ],
+  "passed": true
+}
